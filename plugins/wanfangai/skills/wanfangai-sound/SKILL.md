@@ -1,6 +1,6 @@
 ---
 name: wanfangai-sound
-description: "醫智匯平台（院內）的官方做法「音效與節拍（Tone.js）」：提示音、節拍器、計時提醒、簡單旋律；只播音檔用 audio 就好。只用在醫智匯的工具。"
+description: "醫智匯官方做法「音效與節拍（Tone.js）」：提示音、節拍器、計時提醒、簡單旋律；只播音檔用 audio 就好。只用在醫智匯的工具。"
 ---
 
 # 音效與節拍（Tone.js）（官方做法 `sound`）

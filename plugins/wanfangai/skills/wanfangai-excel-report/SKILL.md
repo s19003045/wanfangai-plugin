@@ -1,6 +1,6 @@
 ---
 name: wanfangai-excel-report
-description: "醫智匯平台（院內）的官方做法「Excel 進、報表出」：選一個 Excel 或 CSV 檔，在瀏覽器裡整理、統計，再存成 Excel、PowerPoint 或 PDF：每月統計、名單比對、報表彙整。檔案不上傳。只用在醫智匯的工具。"
+description: "醫智匯官方做法「Excel 進、報表出」：選一個 Excel 或 CSV 檔，在瀏覽器裡整理、統計，再存成 Excel、PowerPoint 或 PDF：每月統計、名單比對、報表彙整。檔案不上傳。只用在醫智匯的工具。"
 ---
 
 # Excel 進、報表出（官方做法 `excel-report`）

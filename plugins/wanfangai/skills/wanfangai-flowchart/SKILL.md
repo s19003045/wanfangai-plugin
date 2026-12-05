@@ -1,6 +1,6 @@
 ---
 name: wanfangai-flowchart
-description: "醫智匯平台（院內）的官方做法「流程圖（Mermaid）」：用文字畫流程圖、時序圖、甘特圖、心智圖。只用在醫智匯的工具。"
+description: "醫智匯官方做法「流程圖（Mermaid）」：用文字畫流程圖、時序圖、甘特圖、心智圖。只用在醫智匯的工具。"
 ---
 
 # 流程圖（Mermaid）（官方做法 `flowchart`）

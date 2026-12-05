@@ -1,6 +1,6 @@
 ---
 name: wanfangai-fonts
-description: "醫智匯平台（院內）的官方做法「中文字型」：楷書、圓體、手寫、注音等中文字型，從平台書架載入，不連 Google Fonts。只用在醫智匯的工具。"
+description: "醫智匯官方做法「中文字型」：楷書、圓體、手寫、注音等中文字型，從平台書架載入，不連 Google Fonts。只用在醫智匯的工具。"
 ---
 
 # 中文字型（官方做法 `fonts`）
