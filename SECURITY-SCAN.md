@@ -1,6 +1,6 @@
 # 醫智匯 plugin 2026.12.5 安全掃描報告
 
-產生時間：2026-12-05 14:12 UTC　結果：**通過**
+產生時間：2026-12-06 00:41 UTC　結果：**通過**
 
 這份報告由發佈流程自動產生：每一次發佈或改版，plugin 裡的每一份 skill 都用兩個第三方開源掃描工具檢查過，
 工具只在離線模式執行（不連網、不送 AI 分析）。**通過代表「下面列的自動檢查沒有發現擋下的問題」，不代表保證安全。**
@@ -288,3 +288,4 @@
 - skillspector E1（scripts/rotate-key.cjs）　＊這次沒有用到：換專案鑰匙：用平台金鑰呼叫平台的 token/rotate。對象只有平台本身。指令與契約 §2 同一份。
 - skillspector PE3（scripts/pack-upload.cjs）：「存取憑證」誤判：第 44 行是看到 .env 或 .env.* 就停下來、叫使用者把它移出專案資料夾——程式從不開啟或讀取那個檔，目的正好是不讓放密碼的檔案被上傳。
 - cisco DATA_EXFIL_JS_NETWORK（scripts/pack-upload.cjs）：pack-upload.cjs 確實會把專案資料夾上傳：這就是它的用途（M48 打包上傳）。對象只限平台給的一次性網址（程式先檢查網址必須是 https://<平台>/api/v1/uploads/<token>），不打包 node_modules、.git，遇到 .env 就停。
+- skillspector PE3（function-app 的 SKILL.md）　＊這次沒有用到：「存取憑證」誤判：那一行教工具的伺服器程式用 process.env.<名稱> 讀伺服器金鑰——值由負責人本人在工具管理頁設，平台加密保存、只在函式主機的沙箱裡交給程式。同一段明寫 AI 助手不能代設、讀不到，也不能叫使用者把值貼給它或寫進程式。只限這一份 skill。
