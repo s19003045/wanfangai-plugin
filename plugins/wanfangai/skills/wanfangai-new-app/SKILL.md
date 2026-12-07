@@ -64,7 +64,9 @@ description: 在醫智匯平台做一個要給院內同仁用的新工具時用�
    node "<這個資料夾>/scripts/read.cjs" contract 2.5
    ```
 2. 寫 `app-manifest.yml` 之前，先用 `wanfangai-classify`（分級問診）。
-   **有平台工具時，建立應用用 `wanfangai_create_app`**（不用下面第 4 步的指令）：跟他談好網址代號與名稱後呼叫，平台回一個網址，請他在醫智匯網頁上勾兩項、按「建立」，回來說一聲，你再**只帶 `triage_id`** 呼叫拿起始檔案（2026-11-07 起，M90）。
+   **有平台工具時，建立應用用 `wanfangai_create_app`**（不用下面第 4 步的指令；2026-11-07 起，M90）：
+   - **先跟他談好名稱與網址代號，第一次呼叫 `wanfangai_classify` 就帶 `slug` 與 `description`**（2026-12-07 起）。他答完題目，同一頁就有「建立」：請他勾兩項、填單位與聯絡窗口、按「建立」，回來說一聲。你帶 `triage_id` 呼叫 `wanfangai_classify` 拿結果，再**只帶 `triage_id`** 呼叫 `wanfangai_create_app` 拿起始檔案，不要再建一個。
+   - 平台說代號不能用、他要換代號，或要做伺服器程式工具（第一次不帶 `slug`）：帶 `triage_id`、`slug`、`name`（伺服器程式工具再加 `archetype: "B"`）呼叫 `wanfangai_create_app`，頁面上的「建立」會換成新的；他按了、回來說一聲，你再**只帶 `triage_id`** 呼叫。
    **動手寫頁面內容之前**先問他要不要上網找參考資料；查到的事實（規定、時間、別院的作法）**先唸給他確認**才寫進去——
    加一句「以本院規範為準」不等於問過他（2026-10-01 第 175 項）。細節在第 2 章。
    要用 `UberTeach.me({require:"workspace"})` 擋外人時，先看第 4.5 章：他自己用 Gmail 登入的話，他自己也會被擋，**寫之前先問他**（第 173 項）。
