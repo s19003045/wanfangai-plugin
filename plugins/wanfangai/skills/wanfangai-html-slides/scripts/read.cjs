@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reads the live platform rules one piece at a time, so an agent's tool output never has to hold
-// the whole contract (about 100 KB; Codex keeps the start and end and drops the middle, which is
+// the whole contract (about 190 KB; Codex keeps the start and end and drops the middle, which is
 // where §3 lives — seen 2026-09-23). Bundled into every skill of the 醫智匯 plugin.
 //
 //   node read.cjs contract          the table of contents
