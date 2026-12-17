@@ -33,7 +33,8 @@ description: 在醫智匯平台做一個要給院內同仁用的新工具時用�
    Claude Code 終端機：請他在 `/mcp` 看 `plugin:wanfangai:wanfangai` 是不是被關掉或連不上；清單裡沒有，請他把 Claude 完全關掉重開（剛裝或剛更新外掛時會這樣），
    還是沒有就執行 `claude plugin update wanfangai@wanfangai` 再重開。
    他確認了、還是沒有平台工具，才照下面的做法。
-4. **有平台工具時不要用 `read.cjs`**：做法用 `wanfangai_list_skills`、`wanfangai_read_skill` 讀。
+4. **有平台工具時不要用 `read.cjs`**：契約用 `wanfangai_read_contract` 讀——下面寫 `read.cjs` `contract N` 或「讀第 N 章」的，就帶 chapter: "N" 呼叫它（一次一章；不帶 chapter 是目錄）；
+   做法用 `wanfangai_list_skills`、`wanfangai_read_skill` 讀。這些工具不必連網路、不用使用者按允許。
    `read.cjs` 回 DNS、ENOTFOUND、EAI_AGAIN、ECONNREFUSED、fetch failed 這類錯誤，是這台電腦的沙箱擋了它的網路，**不是平台壞了，也不是要重新驗證**：
    不要跟使用者說平台連不上、不要叫他去按「驗證」，改用平台工具繼續（2026-10-12 演練站：叫使用者去驗證，但他早就驗證過了）。
    沒有平台工具、非用 `read.cjs` 不可時，直接用要求提高權限的方式執行它（Codex：`sandbox_permissions: "require_escalated"`；Claude Code：有開沙箱就用 `dangerouslyDisableSandbox: true`），不要先在一般沙箱跑。
@@ -49,8 +50,9 @@ description: 在醫智匯平台做一個要給院內同仁用的新工具時用�
 
 `<這個資料夾>` 是這份 SKILL.md 所在的資料夾（完整路徑去掉 `SKILL.md`；Windows 也用 `/`），長得像 `~/.codex/plugins/cache/wanfangai/wanfangai/<版本>/skills/<skill 名稱>`（Codex）或 `~/.claude/plugins/cache/wanfangai/wanfangai/<版本>/skills/<skill 名稱>`（Claude Code）——**照這份 SKILL.md 實際的路徑填，不要自己拼**。每一份醫智匯 skill 的 `scripts/read.cjs` 都一樣，這份的找不到就用 `wanfangai-connect` 那份的（2026-10-01 第 171 項）。
 
+**有 `wanfangai_` 開頭的平台工具時，契約用 `wanfangai_read_contract` 讀**（帶章號：下面的 `contract 3` 就是 chapter: "3"；不帶是目錄），不用 `read.cjs`——工具不必連網路、不用使用者按允許。沒有平台工具才用 `read.cjs`。
 **一個指令只讀一章**（兩章放在同一個指令裡，加起來就超過讀取工具的上限，會被截掉）。
-每一章的輸出最後一行是「（第 N 章到此結束）」；**沒看到這一行、或看到 `truncated`／`omitted` 之類的省略標記，就單獨再讀那一章**，不要憑記憶補。
+每一章的輸出最後一行是「（第 N 章到此結束）」，長的章開頭還會說中間有一行「（第 N 章中段）」；**這兩行少了一行、或看到 `truncated`／`omitted` 之類的省略標記，就是被剪了，單獨再讀那一章**，不要憑記憶補。
 
 ## 做法
 
